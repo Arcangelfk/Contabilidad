@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contabilidad Personal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+</head>
+<body>
+    <header>
+        <div class="logo">Mi Contabilidad</div>
+        <nav class="main-nav">
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+                <i class="ri-menu-line"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio" class="active"><i class="ri-home-4-line"></i> Inicio</a></li>
+                <li><a href="#clientes-pendientes"><i class="ri-loader-2-line"></i> Pendientes</a></li>
+                <li><a href="#paz-y-salvo"><i class="ri-hand-coin-line"></i> Paz y Salvo</a></li>
+                <li><a href="#gastos"><i class="ri-shopping-bag-3-line"></i> Gastos</a></li>
+                <li><a href="#respaldo"><i class="ri-database-2-line"></i> Respaldo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="inicio" class="active-section">
+            <div class="summary-cards-container">
+                <div class="summary-card" id="card-por-cobrar">
+                    <div class="card-icon"><i class="ri-time-line"></i></div>
+                    <div class="card-content">
+                        <h4>Pendiente por Cobrar</h4>
+                        <span class="card-value">$0</span>
+                    </div>
+                </div>
+                <div class="summary-card" id="card-cobrado">
+                    <div class="card-icon"><i class="ri-cash-line"></i></div>
+                    <div class="card-content">
+                        <h4>Total Cobrado</h4>
+                        <span class="card-value">$0</span>
+                    </div>
+                </div>
+                <div class="summary-card" id="card-gastos">
+                    <div class="card-icon"><i class="ri-shopping-cart-2-line"></i></div>
+                    <div class="card-content">
+                        <h4>Total Gastos</h4>
+                        <span class="card-value">$0</span>
+                    </div>
+                </div>
+                <div class="summary-card" id="card-ganancia">
+                    <div class="card-icon"><i class="ri-line-chart-line"></i></div>
+                    <div class="card-content">
+                        <h4>Ganancia Neta</h4>
+                        <span class="card-value">$0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="actions-container">
+                <button id="add-client-btn"><i class="ri-user-add-line"></i> Añadir Cliente</button>
+                <button id="add-expense-btn"><i class="ri-add-circle-line"></i> Añadir Gasto</button>
+                <div class="filter-container">
+                    <label for="start-date">Desde:</label>
+                    <input type="date" id="start-date">
+                    <label for="end-date">Hasta:</label>
+                    <input type="date" id="end-date">
+                    <button id="filter-btn"><i class="ri-filter-3-line"></i> Filtrar</button>
+                    <button id="clear-filter-btn" class="btn-secondary"><i class="ri-close-line"></i> Limpiar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="clientes-pendientes" class="hidden-section">
+            <h2>Clientes Pendientes</h2>
+            <div class="table-container">
+                <table class="data-table" id="pending-clients-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Celular</th>
+                            <th>Valor Total</th>
+                            <th>Abonado</th>
+                            <th>Saldo Pendiente</th>
+                            <th>Último Abono</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pending-pagination"></div>
+        </section>
+
+        <section id="paz-y-salvo" class="hidden-section">
+            <h2>Clientes en Paz y Salvo</h2>
+            <div class="actions-container">
+                <button id="clear-paid-clients-btn" class="btn-danger"><i class="ri-delete-bin-2-line"></i> Limpiar Registros</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table" id="paid-clients-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Celular</th>
+                            <th>Valor Total</th>
+                            <th>Fecha de Cancelación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="paid-pagination"></div>
+        </section>
+
+        <section id="gastos" class="hidden-section">
+            <h2>Gastos Registrados</h2>
+            <div class="table-container">
+                <table class="data-table" id="expenses-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Descripción</th>
+                            <th>Monto</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="expenses-pagination"></div>
+        </section>
+
+        <section id="respaldo" class="hidden-section">
+            <h2>Respaldo de Datos</h2>
+            <div class="backup-container">
+                <button id="export-excel-btn"><i class="ri-file-excel-2-line"></i> Exportar a Excel</button>
+                <div class="import-section">
+                    <label for="import-excel-input" class="import-label">
+                        <input type="file" id="import-excel-input" accept=".xlsx, .xls" style="display: none;">
+                        <button id="import-excel-btn" onclick="document.getElementById('import-excel-input').click();"><i class="ri-upload-cloud-2-line"></i> Importar de Excel</button>
+                    </label>
+                </div>
+                <p class="warning-text">⚠️ Importar datos sobrescribirá los datos actuales. Asegúrate de tener un respaldo.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-container" class="modal-container">
+        <div id="add-client-modal" class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Añadir Nuevo Cliente</h3>
+            <form id="add-client-form">
+                <label for="client-name">Nombre:</label>
+                <input type="text" id="client-name" required>
+                <label for="client-phone">Celular:</label>
+                <input type="tel" id="client-phone" required>
+                <label for="client-total-value">Valor Total:</label>
+                <input type="number" id="client-total-value" min="0" step="1" required>
+                <label for="client-description">Descripción:</label>
+                <textarea id="client-description" rows="3"></textarea>
+                <div id="word-count-container">
+                    <span id="word-count">0</span> / 50 palabras
+                </div>
+                <button type="submit">Guardar Cliente</button>
+            </form>
+        </div>
+
+        <div id="add-payment-modal" class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Registrar Abono</h3>
+            <p>Cliente: <strong id="payment-client-name"></strong></p>
+            <form id="add-payment-form">
+                <label for="payment-amount">Monto del Abono:</label>
+                <input type="number" id="payment-amount" min="0" step="1" required>
+                <button type="submit">Registrar Abono</button>
+            </form>
+        </div>
+
+        <div id="add-expense-modal" class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Añadir Nuevo Gasto</h3>
+            <form id="add-expense-form">
+                <label for="expense-description">Descripción:</label>
+                <input type="text" id="expense-description" required>
+                <label for="expense-amount">Monto:</label>
+                <input type="number" id="expense-amount" min="0" step="1" required>
+                <button type="submit">Guardar Gasto</button>
+            </form>
+        </div>
+
+        <div id="edit-client-modal" class="modal-content modal-lg">
+            <span class="close-btn">&times;</span>
+            <h3>Editar Información del Cliente</h3>
+            <form id="edit-client-form">
+                <div class="form-grid">
+                    <div>
+                        <label for="edit-client-name">Nombre:</label>
+                        <input type="text" id="edit-client-name" required>
+                    </div>
+                    <div>
+                        <label for="edit-client-phone">Celular:</label>
+                        <input type="tel" id="edit-client-phone" required>
+                    </div>
+                    <div>
+                        <label for="edit-client-total-value">Valor Total:</label>
+                        <input type="number" id="edit-client-total-value" min="0" step="1" readonly>
+                    </div>
+                </div>
+                <div class="description-container">
+                    <h4>Descripción del Cliente</h4>
+                    <p id="edit-client-description">No hay descripción disponible.</p>
+                </div>
+                <button type="submit">Guardar Cambios</button>
+            </form>
+            <div class="payment-history">
+                <h4>Historial de Abonos</h4>
+                <div class="table-container-modal">
+                    <table class="data-table" id="payment-history-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Monto Abonado</th>
+                                <th>Saldo Restante</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div id="delete-confirm-modal" class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Confirmar Eliminación</h3>
+            <p id="delete-confirm-message">¿Estás seguro de que quieres eliminar este registro? Esta acción no se puede deshacer.</p>
+            <div class="modal-actions">
+                <button id="cancel-delete-btn" class="btn-secondary">Cancelar</button>
+                <button id="confirm-delete-btn" class="btn-danger">Eliminar</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
